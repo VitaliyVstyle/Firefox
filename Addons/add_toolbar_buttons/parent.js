@@ -2024,7 +2024,7 @@ animation-timing-function: step-start !important;`}
     },
     getBaseDomain(win, uri) {
         try {
-            uri = win.gURLBar.makeURIReadable(uri);
+            uri = (win.BrowserUtils.getExposableURI || win.gURLBar.makeURIReadable)(uri);
         } catch { }
         try {
             if (WebExtensionPolicy.getByURI(uri)) return "";
@@ -2044,7 +2044,7 @@ animation-timing-function: step-start !important;`}
         return uri;
     },
     copyCurrentURI(win, name) {
-        var uri = win.gURLBar.makeURIReadable(win.gBrowser.selectedBrowser.currentURI).displaySpec;
+        var uri = (win.BrowserUtils.getExposableURI || win.gURLBar.makeURIReadable)(win.gBrowser.selectedBrowser.currentURI).displaySpec;
         this.clipboard.copyStringToClipboard(uri, Ci.nsIClipboard.kGlobalClipboard);
         setTimeout(() => this.showAlert({ name, title: atb_locale.localizeMessage("copyCurrentURI"), text: uri, alertTimeout: this.alert_timeout }), 100);
     },

@@ -531,7 +531,7 @@
             sep.before(frag);
         },
         click(e) {
-            var url = !(e.shiftKey || e.button === 1) ? (gContextMenu?.linkURI?.spec || gURLBar.makeURIReadable(gBrowser.selectedBrowser.currentURI).spec) : this.readFromClipboard();
+            var url = !(e.shiftKey || e.button === 1) ? (gContextMenu?.linkURI?.spec || (BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI).spec) : this.readFromClipboard();
             this.setPanel(e.currentTarget.st_index, url, { userContextId: gContextMenu?.contentData?.userContextId, triggeringPrincipal: gContextMenu?.principal });
         },
         click_places(e) {
@@ -547,7 +547,7 @@
         },
         getBaseDomain(uri) {
             try {
-                uri = gURLBar.makeURIReadable(uri);
+                uri = (BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(uri);
             } catch { }
             try {
                 if (WebExtensionPolicy.getByURI(uri)) return "";

@@ -18,7 +18,7 @@
     get show() {
         delete this.show;
         return this.show = Cu.evalInSandbox(
-            `(function ${ConfirmationHint.show})`.replace(/(\)\s+{)/, `, confirmText$1
+            `(function ${ConfirmationHint._show || ConfirmationHint.show})`.replace(/(\)\s+{)/, `, confirmText$1
                 var MozXULElement = { insertFTLIfNeeded() {} };
                 var document = { l10n: { setAttributes: msg => msg.textContent = confirmText } };
             `),
@@ -71,11 +71,11 @@
     },
     copy(event, url) {
         if (url) {
-            this.clipboard.copyStringToClipboard(gURLBar.makeURIReadable(gBrowser.selectedBrowser.currentURI).displaySpec, Ci.nsIClipboard.kGlobalClipboard);
+            this.clipboard.copyStringToClipboard((BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI).displaySpec, Ci.nsIClipboard.kGlobalClipboard);
             this.show.call(ConfirmationHint, event.currentTarget, "", { event, hideArrow: true }, confirmURL);
         } else {
             let host = "";
-            let uri = gURLBar.makeURIReadable(gBrowser.selectedBrowser.currentURI);
+            let uri = (BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI);
             try {
                 if (WebExtensionPolicy.getByURI(uri)) return;
             } catch { }
