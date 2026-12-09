@@ -171,7 +171,7 @@ export var UcfPrefs = {
     },
     get _l10nLocales() {
         delete this._l10nLocales;
-        var locales = Services.locale.appLocalesAsBCP47;
+        var locales = Services.locale.availableLocales;
         if (!locales.includes("en-US")) locales.push("en-US");
         return this._l10nLocales = locales;
     },

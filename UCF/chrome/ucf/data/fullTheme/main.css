@@ -179,6 +179,7 @@ menupopup[placespopup=true], #atb-undo-tab-menu menupopup, #PanelUI-history, #Pa
             padding: 0 !important;
             --tab-min-height: inherit !important;
             &>.tab-context-line {
+                position: static !important;
                 border-radius: 0 !important;
                 margin-block: 1px 0 !important;
                 margin-inline: 1px !important;
@@ -782,14 +783,21 @@ menuseparator.searchbar-separator {
     margin: var(--panel-menuitem-margin, 0) !important;
     margin-block: 0 4px !important;
 }
-#ipprotection-button:not([overflowedItem=true], [cui-areatype=panel]) {
-    .ipprotection-icon-stack>.toolbarbutton-icon,
-    .ipprotection-icon-layer {
+#ipprotection-button:not([overflowedItem=true], [cui-areatype=panel])>.ipprotection-icon-stack {
+    &>image.toolbarbutton-icon,
+    &>box.toolbarbutton-icon>image.toolbarbutton-icon-image,
+    &>image.ipprotection-icon-layer {
         width: 20px !important;
         height: 20px !important;
         object-fit: cover !important;
         object-position: 1px !important;
         margin: -2px !important;
+    }
+    &>box.toolbarbutton-icon {
+        width: 16px !important;
+        height: 16px !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
 }
 /* window controls --> */
