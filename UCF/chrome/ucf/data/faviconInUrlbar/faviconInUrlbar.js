@@ -5,6 +5,7 @@
     handlers = true,
     tooltip = "L: Copy address of current page\nShift+L|M: Copy domain of current page\nR: More site information",
     confirmURL = "URL copied to clipboard!",
+    stripTracking = true, // Copies a stripped version of a URI to the clipboard.
     confirmDomain = "Domain copied to clipboard!",
 ) => ({
     get clipboard() {
@@ -71,23 +72,14 @@
     },
     copy(event, url) {
         if (url) {
-            this.clipboard.copyStringToClipboard((BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI).displaySpec, Ci.nsIClipboard.kGlobalClipboard);
+            this.clipboard.copyStringToClipboard((BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI, { stripTracking, }).displaySpec, Ci.nsIClipboard.kGlobalClipboard);
             this.show.call(ConfirmationHint, event.currentTarget, "", { event, hideArrow: true }, confirmURL);
         } else {
-            let host = "";
-            let uri = (BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI);
-            try {
-                if (WebExtensionPolicy.getByURI(uri)) return;
-            } catch { }
-            try {
-                host = Services.eTLD.getBaseDomain(uri);
-            } catch {
-                host = uri.asciiHost;
-            }
+            let host, uri = (BrowserUtils.getExposableURI || gURLBar.makeURIReadable)(gBrowser.selectedBrowser.currentURI, { stripTracking, });
+            try { if (WebExtensionPolicy.getByURI(uri)) return; } catch { }
+            try { host = Services.eTLD.getBaseDomain(uri); } catch { host = uri.asciiHost; }
             if (!host) return;
-            try {
-                host = this.idnService.convertToDisplayIDN(host, {});
-            } catch { }
+            try { host = this.idnService.convertToDisplayIDN(host, {}); } catch { }
             this.clipboard.copyStringToClipboard(host, Ci.nsIClipboard.kGlobalClipboard);
             this.show.call(ConfirmationHint, event.currentTarget, "", { event, hideArrow: true }, confirmDomain);
         }

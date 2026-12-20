@@ -63,10 +63,15 @@
     --urlbar-basic-component-size: auto !important;
     --identity-box-margin-inline: 4px !important;
     --urlbarView-padding: 0px !important;
+    --urlbarview-padding: 0px !important;
     --urlbarView-results-padding: 0px !important;
+    --urlbarview-results-padding: 0px !important;
     --urlbarView-row-gutter: 0px !important;
+    --urlbarview-row-gutter: 0px !important;
     --urlbarView-icon-margin-start: 0px !important;
-    --urlbarView-icon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline)) !important;
+    --urlbarview-icon-margin-start: 0px !important;
+    --urlbarView-icon-margin-end: var(--urlbarview-icon-margin-end) !important;
+    --urlbarview-icon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline)) !important;
     --focus-outline-width: 1px !important;
     --chrome-window-gap: 0px !important;
     --chrome-block-radius: 0px !important;
